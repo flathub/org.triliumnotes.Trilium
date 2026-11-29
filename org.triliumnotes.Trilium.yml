@@ -60,23 +60,23 @@ modules:
       - install -Dm755 trilium.sh /app/bin/trilium
       - install -Dm644 apps/desktop/flatpak/${FLATPAK_ID}.desktop /app/share/applications/${FLATPAK_ID}.desktop
       - install -Dm644 apps/desktop/flatpak/${FLATPAK_ID}.metainfo.xml /app/share/metainfo/${FLATPAK_ID}.metainfo.xml
-      - for s in 128 256 512; do install -Dm644 "apps/desktop/electron-forge/app-icon/png/${s}x${s}.png"
-        "/app/share/icons/hicolor/${s}x${s}/apps/${FLATPAK_ID}.png"; done
+      - install -Dm644 apps/desktop/flatpak/${FLATPAK_ID}.svg /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
     sources:
       - type: git
         url: https://github.com/TriliumNext/Trilium.git
-        commit: 23dd83a8c732402117b7a0cf3be77de17230c150
+        tag: v0.108.0
+        commit: a485e8838530bcbd1c7e750940204255ccbae94d
       - generated-sources.json
       # pnpm 12 ships as a native binary per platform; the wrapper package's
       # postinstall, which an offline sandbox cannot run, is what would pick one.
       - type: archive
-        url: https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.18.0.tgz
-        sha256: 679df2eedf158f639db6d1f00e713d766d0d7afc6a931bc51497a625d1e1bdf7
+        url: https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.22.0.tgz
+        sha256: c0362f05e75732a8099e8aa7ec10faba7594e87ae14c768729270680d4151eae
         dest: flatpak-node/pnpm
         only-arches: [x86_64]
       - type: archive
-        url: https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-12.18.0.tgz
-        sha256: 2e326930b9b670712df1c93849d725c85f6b897cdf9239ee724b587c50ddd5bc
+        url: https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-12.22.0.tgz
+        sha256: e02f7b7e2736e7cb4c787b91f94895c36a64f8b845d3bd96cbd62a84c398bbe4
         dest: flatpak-node/pnpm
         only-arches: [aarch64]
       # The launch wrapper stays a repo file, reviewable without opening the checkout.
