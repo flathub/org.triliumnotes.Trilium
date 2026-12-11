@@ -64,8 +64,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/TriliumNext/Trilium.git
-        tag: v0.108.0
-        commit: a485e8838530bcbd1c7e750940204255ccbae94d
+        tag: v0.108.1
+        commit: 5335b281087ee961708efe06882686796f3f8226
       - generated-sources.json
       # pnpm 12 ships as a native binary per platform; the wrapper package's
       # postinstall, which an offline sandbox cannot run, is what would pick one.
