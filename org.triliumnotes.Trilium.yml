@@ -64,19 +64,19 @@ modules:
     sources:
       - type: git
         url: https://github.com/TriliumNext/Trilium.git
-        tag: v0.108.1
-        commit: 5335b281087ee961708efe06882686796f3f8226
+        tag: v0.109.0
+        commit: ec7ab6aaa54239078b3950a9fcf8bde04b6724eb
       - generated-sources.json
       # pnpm 12 ships as a native binary per platform; the wrapper package's
       # postinstall, which an offline sandbox cannot run, is what would pick one.
       - type: archive
-        url: https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.22.0.tgz
-        sha256: c0362f05e75732a8099e8aa7ec10faba7594e87ae14c768729270680d4151eae
+        url: https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.30.1.tgz
+        sha256: a380c12cb70d0f40b1e632ca1d19d9c1be6b95bfa885df284e11b3e04c9eeeef
         dest: flatpak-node/pnpm
         only-arches: [x86_64]
       - type: archive
-        url: https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-12.22.0.tgz
-        sha256: e02f7b7e2736e7cb4c787b91f94895c36a64f8b845d3bd96cbd62a84c398bbe4
+        url: https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-12.30.1.tgz
+        sha256: 97778eb737c7425ee4a3637d9e83ab9b1631cfd471efd68debd3fef686fac200
         dest: flatpak-node/pnpm
         only-arches: [aarch64]
       # The launch wrapper stays a repo file, reviewable without opening the checkout.
